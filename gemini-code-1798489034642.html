@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NADEESH — Web Developer & Marketing Content Creator.">
+  <meta name="theme-color" content="#090b16">
+  <title>NADEESH — Web Developer & Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090b16;--panel:#111529;--text:#f4f5ff;--muted:#a5aac2;--cyan:#55e6ff;--violet:#9b7bff;--pink:#ff6db5}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(circle at 15% 15%,#292052 0,transparent 32%),radial-gradient(circle at 90% 55%,#102d42 0,transparent 32%),#090b16}
+    .noise{position:fixed;inset:0;opacity:.035;pointer-events:none;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:10}
+    .logo{font:700 23px "Space Grotesk";letter-spacing:1px}.logo span{color:var(--cyan)}
+    .links{display:flex;gap:30px;color:var(--muted);font-size:13px}.links a:hover{color:var(--cyan)}
+    .nav-cta,.btn{border:1px solid #ffffff25;border-radius:999px;padding:12px 19px;font-size:13px;font-weight:700;transition:.25s;display:inline-flex;align-items:center;gap:9px}
+    .nav-cta:hover,.btn:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 10px 35px #55e6ff20}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;padding:65px 0 95px}
+    .eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan);animation:pulse 1.5s infinite}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0}h1{font-size:clamp(54px,8vw,96px);line-height:.98;letter-spacing:-5px;margin:22px 0}
+    .gradient{background:linear-gradient(100deg,var(--cyan),#a5a0ff 48%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:550px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .primary{background:linear-gradient(110deg,var(--cyan),#9b8bff);color:#080b16;border:0}.secondary{background:#ffffff08}
+    .visual{position:relative;display:grid;place-items:center;min-height:480px}
+    .orbit{position:absolute;width:420px;height:420px;border:1px solid #ffffff19;border-radius:50%;animation:spin 22s linear infinite}
+    .orbit:before,.orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);top:48px;left:53px}.orbit:after{background:var(--pink);box-shadow:0 0 20px var(--pink);top:auto;left:auto;bottom:45px;right:58px}
+    .photo-frame{width:min(330px,75vw);aspect-ratio:4/5;border-radius:48% 48% 28px 28px;overflow:hidden;position:relative;border:1px solid #ffffff38;background:linear-gradient(145deg,#24334a,#18152d);box-shadow:0 30px 100px #0009,0 0 70px #55e6ff16}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;display:block}.photo-fallback{height:100%;display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(circle at 50% 35%,#3e4b70,#17172a 65%);color:#d9e8ff}
+    .photo-fallback strong{font:700 70px "Space Grotesk";display:block;color:var(--cyan)}.photo-fallback span{font-size:11px;letter-spacing:2px;color:#b8c5e3}
+    .float-card{position:absolute;padding:14px 17px;border:1px solid #ffffff24;background:#11182be8;backdrop-filter:blur(14px);border-radius:15px;font-size:12px;box-shadow:0 15px 45px #0005;animation:float 5s ease-in-out infinite}
+    .float-card b{display:block;font:600 14px "Space Grotesk";margin-bottom:4px}.fc1{top:85px;right:-5px}.fc2{bottom:85px;left:-15px;animation-delay:-2s}
+    section{padding:90px 0}.section-tag{color:var(--cyan);letter-spacing:3px;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:14px}.section-title{font-size:clamp(34px,5vw,54px);letter-spacing:-2px}.section-copy{color:var(--muted);line-height:1.8;max-width:650px;margin-top:15px}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:start}.about-mark{font:700 clamp(80px,14vw,160px)/.8 "Space Grotesk";letter-spacing:-12px;color:#ffffff0c;user-select:none}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:38px}.card{padding:28px;border:1px solid #ffffff17;border-radius:20px;background:linear-gradient(145deg,#ffffff0b,#ffffff03);transition:.3s;min-height:190px}.card:hover{transform:translateY(-7px);border-color:#55e6ff70;background:#55e6ff08}.icon{font-size:25px;margin-bottom:22px}.card h3{font-size:20px;margin-bottom:10px}.card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .work{border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;background:#ffffff03}.work-head{display:flex;justify-content:space-between;align-items:end;gap:25px}.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:38px}.project{min-height:230px;border:1px solid #ffffff17;border-radius:20px;padding:28px;position:relative;overflow:hidden;background:linear-gradient(135deg,#151a31,#101323)}.project:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#7c75ff18;filter:blur(8px);right:-70px;bottom:-110px}.project small{color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:10px}.project h3{font-size:25px;margin:18px 0 10px}.project p{color:var(--muted);font-size:14px;line-height:1.7;max-width:400px}.project .soon{position:absolute;right:24px;top:24px;color:#b8b9d1;font-size:10px;border:1px solid #ffffff26;padding:6px 9px;border-radius:30px}
+    .contact-box{padding:55px;border-radius:26px;border:1px solid #ffffff20;background:radial-gradient(circle at 90% 10%,#3d3270 0,transparent 38%),linear-gradient(135deg,#151a30,#101323);display:flex;justify-content:space-between;align-items:center;gap:25px}.contact-box h2{font-size:clamp(34px,5vw,55px);letter-spacing:-2px}.contact-box p{color:var(--muted);line-height:1.7;max-width:490px}.contact-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+    footer{padding:30px 0;color:#8288a4;font-size:12px;display:flex;justify-content:space-between;gap:20px}
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+    @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:50px;gap:15px}.visual{min-height:430px}.orbit{width:350px;height:350px}.about-grid{grid-template-columns:1fr;gap:20px}.about-mark{display:none}.contact-box{align-items:flex-start;flex-direction:column;padding:35px}.contact-links{justify-content:flex-start}.work-head{align-items:flex-start;flex-direction:column}}
+    @media(max-width:540px){.wrap{width:min(100% - 32px,1120px)}nav{height:70px}.nav-cta{padding:10px 13px}.hero{min-height:auto;padding:55px 0 55px}h1{letter-spacing:-3px}.intro{font-size:15px}.visual{min-height:390px}.orbit{width:300px;height:300px}.fc1{right:-3px;top:45px}.fc2{left:-3px;bottom:50px}.cards,.project-grid{grid-template-columns:1fr}section{padding:65px 0}.contact-box{padding:28px}footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#home">N<span>.</span></a>
+      <div class="links"><a href="#about">About</a><a href="#services">What I Do</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+      <a class="nav-cta" href="#contact">Let's connect <span>↗</span></a>
+    </nav>
+
+    <main id="home" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i class="dot"></i> Available for creative projects</div>
+        <h1>Hey, I'm<br><span class="gradient">NADEESH.</span></h1>
+        <p class="intro">I'm a <strong>web developer</strong> and <strong>marketing content creator</strong>. I build engaging digital experiences and create content that helps ideas connect with people.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore my work <span>↗</span></a>
+          <a class="btn secondary" href="#about">More about me</a>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="orbit"></div>
+        <div class="photo-frame">
+          <!-- Replace profile.jpg with your own photo. Keep the filename profile.jpg. -->
+          <img src="profile.jpg" alt="Portrait of Nadeesh" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="photo-fallback" style="display:none"><div><strong>N</strong><span>ADD YOUR PHOTO</span></div></div>
+        </div>
+        <div class="float-card fc1"><b>💻 Web Development</b><span>Ideas into experiences</span></div>
+        <div class="float-card fc2"><b>✦ Creative Content</b><span>Stories that connect</span></div>
+      </div>
+    </main>
+
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-mark reveal">01</div>
+        <div class="reveal">
+          <div class="section-tag">A little about me</div>
+          <h2 class="section-title">Digital creativity.<br><span class="gradient">Real impact.</span></h2>
+          <p class="section-copy">I'm NADEESH — a web developer and marketing content creator with an interest in combining technology, creativity, and clear communication. I enjoy turning ideas into useful websites and content that makes a lasting impression.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="reveal">
+        <div class="section-tag">What I do</div>
+        <h2 class="section-title">A mix of <span class="gradient">tech & creativity.</span></h2>
+        <p class="section-copy">From building for the web to shaping digital stories, here's where I focus my energy.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal"><div class="icon">⌘</div><h3>Web Development</h3><p>Modern, responsive websites designed to look great and work smoothly across devices.</p></article>
+        <article class="card reveal"><div class="icon">✳</div><h3>Marketing Content</h3><p>Creative content that communicates clearly, captures attention, and supports a brand's message.</p></article>
+      </div>
+    </section>
+
+    <section id="work" class="work">
+      <div class="work-head reveal">
+        <div><div class="section-tag">Selected work</div><h2 class="section-title">Things I'm <span class="gradient">creating.</span></h2></div>
+        <p class="section-copy">Add your best projects here as your portfolio grows.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project reveal"><span class="soon">YOUR PROJECT</span><small>01 / Web</small><h3>Website Project</h3><p>Showcase a website you've designed or developed. Add a short description and a link to the live project.</p></article>
+        <article class="project reveal"><span class="soon">YOUR PROJECT</span><small>02 / Content</small><h3>Creative Campaign</h3><p>Feature a marketing campaign, social media content, or creative project you're proud of.</p></article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box reveal">
+        <div><div class="section-tag">Have a project in mind?</div><h2>Let's make it<br><span class="gradient">happen.</span></h2><p>Have an idea, a project, or an opportunity? I'd love to hear from you. Reach out directly via WhatsApp, TikTok, or email.</p></div>
+        <div class="contact-links">
+          <a class="btn primary" href="https://wa.me/94718478190" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
+          <a class="btn secondary" href="https://www.tiktok.com/@nadeeshrathnayaka" target="_blank" rel="noopener noreferrer">TikTok <span>↗</span></a>
+          <!-- Replace the placeholder email with your real email address. -->
+          <a class="btn secondary" href="mailto:hello@example.com">Email me <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>© <span id="year"></span> NADEESH. All rights reserved.</span><span>Designed with curiosity & creativity ✦</span></footer>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+```[cite: 1]
+
+තවත් මොනවා හරි (උදා: ෆොටෝ එකක්, වෙනත් ලින්ක්ස්, හෝ වෙනත් තැනකට ලින්ක්ස් දාන්න) වෙනස් කරන්න ඕනේ නම් කියන්න.
